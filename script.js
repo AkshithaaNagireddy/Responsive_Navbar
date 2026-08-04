@@ -23,10 +23,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const userNameDisplay = document.getElementById('userNameDisplay');
   const logoutBtn = document.getElementById('logoutBtn');
   const dropdown = document.querySelector('.dropdown');
-
-  /* ==========================================================================
-     1. Live Authentication & User Session Management
-     ========================================================================== */
   
   // Check if a user session exists in local storage
   function checkSession() {
@@ -78,10 +74,6 @@ document.addEventListener('DOMContentLoaded', () => {
     alert('You have logged out successfully.');
   });
 
-  /* ==========================================================================
-     2. Single-Page Application (SPA) View Router
-     ========================================================================== */
-  
   function hideAuthViews() {
     loginView.classList.add('hidden');
     signupView.classList.add('hidden');
@@ -129,9 +121,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  /* ==========================================================================
-     3. Theme Switcher & System Controls
-     ========================================================================== */
   const savedTheme = localStorage.getItem('smartNav_theme') || 'light';
   document.documentElement.setAttribute('data-theme', savedTheme);
   updateThemeIcon(savedTheme);
@@ -155,7 +144,6 @@ document.addEventListener('DOMContentLoaded', () => {
     navMenu.classList.toggle('active');
   });
 
-  // Mobile Dropdown Click Expansion
   if (dropdown) {
     const toggleBtn = dropdown.querySelector('.dropdown-toggle');
     toggleBtn.addEventListener('click', (e) => {
@@ -166,7 +154,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Search Overlay Triggers
   searchBtn.addEventListener('click', () => {
     searchOverlay.classList.add('active');
     document.getElementById('searchInput').focus();
@@ -176,9 +163,6 @@ document.addEventListener('DOMContentLoaded', () => {
     searchOverlay.classList.remove('active');
   });
 
-  /* ==========================================================================
-     4. Scroll Listeners (Header Shadow, Progress Bar & Back-to-Top)
-     ========================================================================== */
   window.addEventListener('scroll', () => {
     const scrollY = window.scrollY;
     const docHeight = document.documentElement.scrollHeight - window.innerHeight;
