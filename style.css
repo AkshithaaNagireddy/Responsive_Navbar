@@ -1,6 +1,3 @@
-/* ==========================================================================
-   CSS Variables & Design Tokens
-   ========================================================================== */
 :root {
   --primary: #2563EB;
   --primary-hover: #1D4ED8;
@@ -224,7 +221,6 @@ body {
 
 .signup-btn:hover { background-color: var(--primary-hover); }
 
-/* User Profile Badge State (After Logging In) */
 .user-profile-widget {
   display: flex;
   align-items: center;
@@ -327,9 +323,6 @@ body {
   cursor: pointer;
 }
 
-/* ==========================================================================
-   Page Views & Sections
-   ========================================================================== */
 .section {
   padding: 100px 20px 60px;
   max-width: 1280px;
@@ -576,7 +569,6 @@ body {
 
 .back-to-top.visible { opacity: 1; visibility: visible; }
 
-/* Responsive Media Queries */
 @media (max-width: 768px) {
   .hamburger { display: flex; }
 
