@@ -1,3 +1,5 @@
+**Pages** : https://akshithaanagireddy.github.io/Responsive_Navbar/
+
 **⚡ SmartNav | Enterprise Corporate Platform**
 SmartNav is a modern, responsive single-page corporate web application and navigation framework. Built with pure Vanilla Web Technologies, it delivers an adaptive, high-performance user experience with zero external framework dependencies.
 
