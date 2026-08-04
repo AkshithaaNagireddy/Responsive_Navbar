@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartNav | Enterprise Corporate Platform</title>
+  
+  <!-- Font Awesome 6.5.1 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- Global Sticky Header & Navigation -->
+  <header class="header" id="header">
+    <nav class="navbar">
+      
+      <!-- Brand Logo -->
+      <a href="#home" class="nav-logo" title="SmartNav Enterprise Platform Home">
+        <i class="fa-solid fa-layer-group" title="Layered Stack - System Integration Architecture"></i> 
+        <span>SmartNav</span>
+      </a>
+
+      <!-- Navigation Links -->
+      <ul class="nav-menu" id="navMenu">
+        <li class="nav-item">
+          <a href="#home" class="nav-link active">Home</a>
+        </li>
+        <li class="nav-item">
+          <a href="#about" class="nav-link">About</a>
+        </li>
+        
+        <!-- Multi-Service Interactive Dropdown -->
+        <li class="nav-item dropdown">
+          <a href="#services-overview" class="nav-link dropdown-toggle">
+            Services <i class="fa-solid fa-chevron-down" title="Expand Service Solutions"></i>
+          </a>
+          <ul class="dropdown-menu">
+            <li>
+              <a href="#service-webdev" class="dropdown-link">
+                <i class="fa-solid fa-code" title="Code Brackets - Web & API Development"></i> 
+                <div>
+                  <strong>Web Engineering</strong>
+                  <small>Full-stack modern application build</small>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a href="#service-cloud" class="dropdown-link">
+                <i class="fa-solid fa-cloud" title="Cloud Node - Infrastructure Automation"></i> 
+                <div>
+                  <strong>Cloud Solutions</strong>
+                  <small>Serverless, DevOps & Multi-cloud</small>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a href="#service-ai" class="dropdown-link">
+                <i class="fa-solid fa-brain" title="Neural Network - Artificial Intelligence"></i> 
+                <div>
+                  <strong>AI & Automation</strong>
+                  <small>LLM integration & data pipelines</small>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a href="#service-cybersecurity" class="dropdown-link">
+                <i class="fa-solid fa-shield-halved" title="Security Shield - Zero Trust Defense"></i> 
+                <div>
+                  <strong>Cybersecurity</strong>
+                  <small>Encryption, compliance & auditing</small>
+                </div>
+              </a>
+            </li>
+          </ul>
+        </li>
+
+        <li class="nav-item"><a href="#portfolio" class="nav-link">Portfolio</a></li>
+        <li class="nav-item"><a href="#team" class="nav-link">Team</a></li>
+        <li class="nav-item"><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+
+      <!-- Action Utilities & Auth Controls -->
+      <div class="nav-actions">
+        
+        <!-- Search Trigger -->
+        <button class="icon-btn" id="searchBtn" title="Search documentation & platform resources" aria-label="Search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+
+        <!-- System Notifications -->
+        <button class="icon-btn notification-btn" title="System alerts and activity logs" aria-label="Notifications">
+          <i class="fa-regular fa-bell"></i>
+          <span class="badge" title="Active notifications marker"></span>
+        </button>
+
+        <!-- Theme Switcher -->
+        <button class="icon-btn" id="themeToggle" title="Toggle Light/Dark Theme mode" aria-label="Theme Toggle">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+
+        <!-- Dynamic Auth Panel: Unauthenticated State -->
+        <div class="auth-btns" id="unauthPanel">
+          <a href="#login-view" class="auth-btn login-btn">Log In</a>
+          <a href="#signup-view" class="auth-btn signup-btn">Sign Up</a>
+        </div>
+
+        <!-- Dynamic Auth Panel: Authenticated User Profile State -->
+        <div class="user-profile-widget hidden" id="authPanel">
+          <div class="profile-chip" title="Active Account Session">
+            <i class="fa-solid fa-circle-user avatar-icon" title="User Account Profile Avatar"></i>
+            <span id="userNameDisplay">Alex Johnson</span>
+          </div>
+          <button class="logout-btn" id="logoutBtn" title="Sign out of your session">
+            <i class="fa-solid fa-right-from-bracket"></i>
+          </button>
+        </div>
+
+        <!-- Mobile Hamburger Toggle -->
+        <button class="hamburger" id="hamburger" aria-label="Toggle Navigation Drawer">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </button>
+      </div>
+
+    </nav>
+
+    <!-- Search Overlay Container -->
+    <div class="search-overlay" id="searchOverlay">
+      <div class="search-container">
+        <i class="fa-solid fa-magnifying-glass search-input-icon"></i>
+        <input type="text" id="searchInput" placeholder="Search services, team members, security protocols...">
+        <button class="search-close-btn" id="searchCloseBtn" title="Close search overlay">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Website Views -->
+  <main>
+    
+    <!-- 1. Hero Section -->
+    <section id="home" class="section hero">
+      <div class="hero-content">
+        <span class="hero-tag"><i class="fa-solid fa-bolt" title="Fast System Execution"></i> Enterprise-Grade Platform</span>
+        <h1>Next-Generation Corporate Digital Infrastructure</h1>
+        <p>Providing fortune 500 companies and modern startups with unified web development, zero-trust cybersecurity, multi-cloud hosting, and enterprise AI automation.</p>
+        <div class="hero-btns">
+          <a href="#services-overview" class="cta-btn primary-btn"><i class="fa-solid fa-compass"></i> Explore All Services</a>
+          <a href="#contact" class="cta-btn secondary-btn"><i class="fa-solid fa-paper-plane"></i> Contact Engineering</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Dedicated Auth View: LOGIN PAGE -->
+    <section id="login-view" class="section auth-page-section hidden">
+      <div class="auth-card">
+        <div class="auth-header">
+          <i class="fa-solid fa-lock auth-main-icon" title="Encrypted Connection Icon"></i>
+          <h2>Welcome Back</h2>
+          <p>Enter your credentials to log in to your account.</p>
+        </div>
+        <form class="auth-form" id="loginForm">
+          <div class="input-group">
+            <label><i class="fa-solid fa-envelope" title="Email Field Icon"></i> Business Email</label>
+            <input type="email" id="loginEmail" placeholder="alex@company.com" required value="alex.johnson@corporate.com">
+          </div>
+          <div class="input-group">
+            <label><i class="fa-solid fa-key" title="Key Security Icon"></i> Account Password</label>
+            <input type="password" id="loginPassword" placeholder="••••••••••••" required value="password123">
+          </div>
+          <button type="submit" class="cta-btn primary-btn full-width">
+            <i class="fa-solid fa-right-to-bracket"></i> Log In Now
+          </button>
+        </form>
+        <div class="auth-footer">
+          <p>Don't have an account yet? <a href="#signup-view">Sign Up here</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Dedicated Auth View: SIGNUP PAGE -->
+    <section id="signup-view" class="section auth-page-section hidden">
+      <div class="auth-card">
+        <div class="auth-header">
+          <i class="fa-solid fa-user-plus auth-main-icon" title="New Account Registration Icon"></i>
+          <h2>Create Corporate Account</h2>
+          <p>Join over 10,000+ businesses running on SmartNav infrastructure.</p>
+        </div>
+        <form class="auth-form" id="signupForm">
+          <div class="input-group">
+            <label><i class="fa-solid fa-id-card" title="Full Name Icon"></i> Full Name</label>
+            <input type="text" id="signupName" placeholder="e.g., Sarah Connor" required value="Sarah Connor">
+          </div>
+          <div class="input-group">
+            <label><i class="fa-solid fa-envelope" title="Corporate Email Icon"></i> Work Email</label>
+            <input type="email" id="signupEmail" placeholder="sarah@enterprise.com" required value="sarah@enterprise.com">
+          </div>
+          <div class="input-group">
+            <label><i class="fa-solid fa-lock" title="Password Security Icon"></i> Create Password</label>
+            <input type="password" id="signupPassword" placeholder="Minimum 8 characters" required value="SecurePass123!">
+          </div>
+          <button type="submit" class="cta-btn primary-btn full-width">
+            <i class="fa-solid fa-user-check"></i> Complete Registration & Log In
+          </button>
+        </form>
+        <div class="auth-footer">
+          <p>Already registered? <a href="#login-view">Log In to your account</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. About Section -->
+    <section id="about" class="section">
+      <div class="section-title">
+        <h2><i class="fa-solid fa-building-user icon-title" title="Building & Users - Corporate Operations"></i> About SmartNav Platform</h2>
+        <p>Architected for performance, stability, and seamless scalability.</p>
+      </div>
+      <div class="about-grid">
+        <div class="about-card">
+          <i class="fa-solid fa-award card-icon" title="Award Icon - High Reliability Certification"></i>
+          <h3>99.99% Guaranteed SLA</h3>
+          <p>Our serverless and distributed edge framework delivers continuous uptime with automatic multi-region redundancy.</p>
+        </div>
+        <div class="about-card">
+          <i class="fa-solid fa-earth-americas card-icon" title="Globe Icon - International CDNs"></i>
+          <h3>Global Edge CDN</h3>
+          <p>Accelerate content delivery globally through over 250+ point-of-presence cache centers across 6 continents.</p>
+        </div>
+        <div class="about-card">
+          <i class="fa-solid fa-headset card-icon" title="Headset Icon - 24/7 Dedicated Support"></i>
+          <h3>24/7 Enterprise Engineering Support</h3>
+          <p>Direct communication lines with senior DevOps engineers and site-reliability specialists around the clock.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Services Overview Hub -->
+    <section id="services-overview" class="section alt-bg">
+      <div class="section-title">
+        <h2><i class="fa-solid fa-cubes icon-title" title="Connected Cubes - Service Ecosystem"></i> Specialized Solutions Overview</h2>
+        <p>Click on any service card below or use the dropdown navigation to view full service details.</p>
+      </div>
+      
+      <div class="card-grid">
+        <div class="card">
+          <i class="fa-solid fa-code icon" title="Code Icon - Web Development"></i>
+          <h3>Full-Stack Web Engineering</h3>
+          <p>High-speed, SEO-optimized web applications with modern frontend frameworks and ultra-low latency APIs.</p>
+          <a href="#service-webdev" class="service-link-btn">Open Web Dev Details <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <div class="card">
+          <i class="fa-solid fa-cloud icon" title="Cloud Icon - Multi-Cloud Architecture"></i>
+          <h3>Cloud Solutions & DevOps</h3>
+          <p>Automated deployment pipelines, Kubernetes cluster hosting, and serverless compute optimizations.</p>
+          <a href="#service-cloud" class="service-link-btn">Open Cloud Details <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <div class="card">
+          <i class="fa-solid fa-brain icon" title="Brain Icon - Machine Learning Models"></i>
+          <h3>AI & Workflow Automation</h3>
+          <p>Custom Large Language Models (LLMs), predictive data analytics, and operational automation bots.</p>
+          <a href="#service-ai" class="service-link-btn">Open AI Details <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <div class="card">
+          <i class="fa-solid fa-shield-halved icon" title="Shield Icon - Cybersecurity Frameworks"></i>
+          <h3>Zero-Trust Cybersecurity</h3>
+          <p>Real-time threat monitoring, vulnerability penetration tests, and end-to-end data encryption implementations.</p>
+          <a href="#service-cybersecurity" class="service-link-btn">Open Security Details <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Detailed Service Page 1: Web Development -->
+    <section id="service-webdev" class="section service-detail-page">
+      <div class="detail-container">
+        <div class="detail-header">
+          <i class="fa-solid fa-code detail-main-icon" title="Code Icon - Development Workflows"></i>
+          <div>
+            <h2>Full-Stack Web Engineering</h2>
+            <p class="lead-text">Custom, high-speed corporate platforms built with modern single-page architecture and clean code standards.</p>
+          </div>
+        </div>
+
+        <div class="feature-matrix">
+          <div class="matrix-card">
+            <h4><i class="fa-solid fa-mobile-screen icon-small" title="Smartphone Icon - Responsive Mobile First"></i> Mobile-First Responsive Design</h4>
+            <p>Every interface automatically adapts smoothly to mobile phones, tablets, laptops, and ultra-wide desktop displays.</p>
+          </div>
+          <div class="matrix-card">
+            <h4><i class="fa-solid fa-gauge-high icon-small" title="Speedometer Icon - Performance Metric"></i> Sub-Second Page Loading</h4>
+            <p>Optimized bundle sizes, intelligent lazy loading, and web asset compression ensure near-instantaneous page renders.</p>
+          </div>
+          <div class="matrix-card">
+            <h4><i class="fa-solid fa-plug icon-small" title="API Plug Icon - Microservices Integration"></i> REST & GraphQL API Integration</h4>
+            <p>Seamless connectivity to third-party CRMs, payment gateways, authentication providers, and legacy systems.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Detailed Service Page 2: Cloud Solutions -->
+    <section id="service-cloud" class="section alt-bg service-detail-page">
+      <div class="detail-container">
+        <div class="detail-header">
+          <i class="fa-solid fa-cloud detail-main-icon" title="Cloud Icon - Distributed Compute"></i>
+          <div>
+            <h2>Cloud Solutions & DevOps</h2>
+            <p class="lead-text">Scalable multi-cloud environments built on AWS, Azure, and Google Cloud with automated continuous integration pipelines.</p>
+          </div>
+        </div>
+
+        <div class="feature-matrix">
+          <div class="matrix-card">
+            <h4><i class="fa-solid fa-server icon-small" title="Server Stack Icon - Auto-scaling Compute"></i> Elastic Auto-Scaling</h4>
+            <p>Servers dynamically scale resources up or down automatically based on real-time traffic demand peaks.</p>
+          </div>
+          <div class="matrix-card">
+            <h4><i class="fa-solid fa-arrows-rotate icon-small" title="Looping Arrows Icon - CI/CD Pipeline"></i> Automated CI/CD Pipelines</h4>
+            <p>Code updates pass automated unit tests and deploy smoothly with zero site downtime.</p>
+          </div>
+          <div class="matrix-card">
+            <h4><i class="fa-solid fa-database icon-small" title="Database Cylinder Icon - Data Redundancy"></i> Multi-Region Backups</h4>
+            <p>Real-time database replication across independent geographical zones guarantees zero data loss.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Detailed Service Page 3: AI & Automation -->
+    <section id="service-ai" class="section service-detail-page">
+      <div class="detail-container">
+        <div class="detail-header">
+          <i class="fa-solid fa-brain detail-main-icon" title="Neural Brain Icon - Machine Intelligence"></i>
+          <div>
+            <h2>AI Integration & Workflow Automation</h2>
+            <p class="lead-text">Embed cutting-edge AI models into your software applications to automate operations and extract real-time intelligence.</p>
+          </div>
+        </div>
+
+        <div class="feature-matrix">
+          <div class="matrix-card">
+            <h4><i class="fa-solid fa-robot icon-small" title="Robot Icon - Autonomous Agents"></i> AI Customer Support Bots</h4>
+            <p>Deploy intelligent assistants capable of handling user inquiries and executing tasks autonomously.</p>
+          </div>
+          <div class="matrix-card">
+            <h4><i class="fa-solid fa-chart-line icon-small" title="Growth Chart Icon - Analytics Model"></i> Predictive Business Intelligence</h4>
+            <p>Transform operational logs into accurate quarterly forecasts using custom machine learning algorithms.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. Detailed Service Page 4: Cybersecurity -->
+    <section id="service-cybersecurity" class="section alt-bg service-detail-page">
+      <div class="detail-container">
+        <div class="detail-header">
+          <i class="fa-solid fa-shield-halved detail-main-icon" title="Shield Icon - Threat Prevention"></i>
+          <div>
+            <h2>Zero-Trust Cybersecurity</h2>
+            <p class="lead-text">Protect your critical corporate assets with strict access verification, continuous monitoring, and encryption.</p>
+          </div>
+        </div>
+
+        <div class="feature-matrix">
+          <div class="matrix-card">
+            <h4><i class="fa-solid fa-lock icon-small" title="Lock Icon - Cryptographic Encryption"></i> AES-256 Data Encryption</h4>
+            <p>All data at rest and in transit is protected using top-tier cryptographic encryption protocols.</p>
+          </div>
+          <div class="matrix-card">
+            <h4><i class="fa-solid fa-user-shield icon-small" title="User Shield Icon - MFA Authentication"></i> Multi-Factor Authentication</h4>
+            <p>Enforce strict identity access management (IAM) rules and hardware key verification for employee accounts.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. Portfolio Section -->
+    <section id="portfolio" class="section">
+      <div class="section-title">
+        <h2><i class="fa-solid fa-briefcase icon-title" title="Briefcase Icon - Enterprise Projects"></i> Enterprise Case Studies</h2>
+        <p>A showcase of high-impact platforms delivered for our global clients.</p>
+      </div>
+      <div class="card-grid">
+        <div class="card">
+          <i class="fa-solid fa-money-bill-transfer icon" title="Fintech Transfer Icon"></i>
+          <h3>Global Banking Portal</h3>
+          <p>Architected a high-security online portal processing over $50M daily with sub-millisecond API execution.</p>
+        </div>
+        <div class="card">
+          <i class="fa-solid fa-truck-fast icon" title="Logistics Truck Icon"></i>
+          <h3>Supply Chain AI Engine</h3>
+          <p>Integrated real-time IoT tracking and machine learning route optimization for a global logistics carrier.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. Team Section -->
+    <section id="team" class="section alt-bg">
+      <div class="section-title">
+        <h2><i class="fa-solid fa-users icon-title" title="Users Icon - Technical Leadership"></i> Engineering Leadership</h2>
+        <p>Engineered by industry veterans from top-tier tech organizations.</p>
+      </div>
+      <div class="card-grid">
+        <div class="card text-center">
+          <i class="fa-solid fa-user-tie icon" title="User Executive Icon"></i>
+          <h3>Elena Rostova</h3>
+          <p>Chief Technology Officer</p>
+          <small>Ex-Cloud Architect at AWS & Google</small>
+        </div>
+        <div class="card text-center">
+          <i class="fa-solid fa-user-gear icon" title="User Engineer Icon"></i>
+          <h3>David Chen</h3>
+          <p>Head of Cybersecurity</p>
+          <small>Certified Information Systems Security Professional</small>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12. Contact Form Section -->
+    <section id="contact" class="section">
+      <div class="section-title">
+        <h2><i class="fa-solid fa-envelope icon-title" title="Envelope Icon - Direct Message"></i> Contact Engineering Sales</h2>
+        <p>Submit your project requirements and our engineering team will respond within 24 hours.</p>
+      </div>
+      <form class="contact-form" onsubmit="event.preventDefault(); alert('Message sent successfully!');">
+        <div class="form-row">
+          <input type="text" placeholder="Your Name" required>
+          <input type="email" placeholder="Your Work Email" required>
+        </div>
+        <input type="text" placeholder="Project Subject (e.g., Cloud Migration)" required>
+        <textarea rows="5" placeholder="Describe your technical requirements and timeline..." required></textarea>
+        <button type="submit" class="cta-btn primary-btn"><i class="fa-solid fa-paper-plane"></i> Submit Inquiry</button>
+      </form>
+    </section>
+  </main>
+
+  <!-- Global Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <i class="fa-solid fa-layer-group" title="SmartNav Brand Icon"></i> SmartNav Enterprise
+      </div>
+      <p>&copy; 2026 SmartNav Inc. All Rights Reserved.</p>
+      <div class="social-links">
+        <a href="#" title="LinkedIn Corporate Account"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="#" title="Twitter/X Technology Feed"><i class="fa-brands fa-x-twitter"></i></a>
+        <a href="#" title="GitHub Source Code Repositories"><i class="fa-brands fa-github"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Return to Top Button -->
+  <button class="back-to-top" id="backToTop" title="Return to top of page" aria-label="Back to Top">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <script src="script.js"></script>
+</body>
+</html>
